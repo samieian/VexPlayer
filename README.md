@@ -10,6 +10,26 @@ VexPlayer is a Windows desktop music player for your local audio library, develo
 
 Launch the executable on Windows. The native interface requires Microsoft Edge WebView2 and a compatible WebView2 loader. No music subscription is required to play your own local files.
 
+## Technology
+
+| Language | Role |
+|---|---|
+| C# | Native Windows desktop shell, title bar and WebView2 integration |
+| JavaScript | Playback, library, playlists, listening stats and interactive controls |
+| CSS | Themes, transitions, animations and component styling |
+| HTML | Player interface structure |
+| PowerShell | Windows build automation |
+
+## Build from source
+
+On Windows, clone this repository, open PowerShell in the project directory and run:
+
+```powershell
+.\build.ps1
+```
+
+The build embeds the HTML, JavaScript, CSS and artwork in a single Windows x64 executable at `dist/VexPlayer-2.5.exe`. The .NET Framework 4.x compiler is required to build. A compatible WebView2 loader and runtime are required to run the native player.
+
 ## Features
 
 - Local music library, playlists, favorites, search and play queue

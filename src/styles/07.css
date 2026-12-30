@@ -1,0 +1,11 @@
+
+#context{position:fixed;z-index:49;width:min(254px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;scrollbar-width:thin;padding:6px;border:1px solid #ffffff20;background:linear-gradient(145deg,#292532,#1d1b25);box-shadow:0 12px 45px #05030ba8;border-radius:13px;transform-origin:top left;animation:contextIn .19s var(--ease2)}
+@keyframes contextIn{from{opacity:0;transform:scale(.94) translateY(-4px)}}
+#context .ctxHead{display:flex;align-items:center;gap:10px;padding:8px 8px 12px;border-bottom:1px solid #ffffff16;margin-bottom:4px}
+#context .ctxHead img{width:36px;height:36px;border-radius:7px;object-fit:cover}#context .ctxHead .meta{flex:1}
+#context .ctxHead .meta b{font-size:12px}#context .ctxHead .meta span{font-size:11px}
+#context button{width:100%;display:flex;justify-content:start;padding:9px 10px;gap:10px;color:#ddd9e8;border-radius:8px;font-size:13px}
+#context button span{flex:1;text-align:start}#context button svg{width:17px;height:17px;color:#b9adc9}
+#context button:hover,#context button:focus-visible{background:#bb99ff1c;color:white;transform:none;outline:none}
+#context button.danger{color:#ff9daa}#context button.danger svg{color:#ff9daa}#context button.danger:hover{background:#ff899512}
+#context hr{border:0;border-bottom:1px solid #ffffff12;margin:5px 3px}
