@@ -17,7 +17,7 @@ $html = Join-Path $OutputDirectory 'player.html'
 [IO.File]::WriteAllText($html,$page,(New-Object System.Text.UTF8Encoding($false)))
 $csc = Join-Path $env:windir 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (!(Test-Path -LiteralPath $csc)) {throw 'A Windows .NET Framework 4.x C# compiler is required.'}
-$exe = Join-Path $OutputDirectory 'VexPlayer-2.5.exe'
+$exe = Join-Path $OutputDirectory 'VexPlayer-2.6.exe'
 & $csc /nologo /target:winexe /platform:x64 /optimize+ "/win32icon:$src\assets\app.ico" "/resource:$src\assets\brand.png,brand.png" "/resource:$html,player.html" "/out:$exe" "$src\Engine.cs" "$src\Window.cs" "$src\VexTransient.cs"
 if ($LASTEXITCODE -ne 0) {throw 'Compilation failed.'}
 Write-Host "Built $exe"

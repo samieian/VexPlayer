@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Diagnostics;
 [assembly:AssemblyTitle("VexPlayer")]
 [assembly:AssemblyProduct("VexPlayer")]
-[assembly:AssemblyVersion("2.5.0.0")]
+[assembly:AssemblyVersion("2.6.0.0")]
 [ComVisible(true),Guid("4e8a3389-c9d8-4bd2-b6b5-124fee6cc14d"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 public interface EnvDone{[PreserveSig]int Invoke(int hr,IntPtr env);}
 [ComVisible(true),Guid("6c4819f3-c9b7-4260-8127-c9f5bde7f68c"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]

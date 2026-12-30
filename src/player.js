@@ -567,11 +567,13 @@ document.addEventListener('keydown',e=>{
 
 const palettes=[
  {id:'dark',name:'Dark',desc:'Classic black and violet',base:'#101017',side:'#24232c',accent:'#bd9cff'},
+ {id:'black',name:'Pure Black',desc:'True black with silver accents',base:'#000000',side:'#101010',accent:'#eeeeee'},
  {id:'purple',name:'Midnight Purple',desc:'Deep plum and luminous pink',base:'#150b25',side:'#352049',accent:'#d57af4'},
  {id:'arctic',name:'Arctic Light',desc:'Frosted white and ocean blue',base:'#f8faff',side:'#dce7f3',accent:'#347bc0'}]
 const themeButton=$('#themeSelect')
 let chosenTheme='dark'
 try{let stored=localStorage.vexTheme;if(palettes.some(x=>x.id===stored))chosenTheme=stored}catch{}
+if(native&&location.hash==='#self-test-black')chosenTheme='black'
 function syncThemeTitle(){
  document.title=native?'VP2|'+Number(!audio.paused)+'|'+chosenTheme+'|'+(cur?cur.name+(cur.artist==='Local files'?'':'   /   '+cur.artist):'Local music'):cur?cur.name+' - VexPlayer':'VexPlayer'
 }

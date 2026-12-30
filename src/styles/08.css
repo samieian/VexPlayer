@@ -95,3 +95,20 @@ dialog:has(#themePicker)>h2,dialog:has(#themePicker)>button{display:none}
 .themeSample>div:nth-child(3):after{content:'';display:block;width:6px;height:6px;background:var(--sampleAccent);border-radius:50%}
 @media(max-width:950px){#themeSelect{width:auto;justify-content:center}#themeSelect span,#themeSelect .themeDot{display:none}}
 @media(max-width:620px){#themeSelect{padding:8px}}
+
+/* Pure Black — neutral OLED-inspired palette. Artwork retains its natural color. */
+html[data-theme=black]{color-scheme:dark;--baseColor:#000;--side:#070707;--panel:#111;--raised:#202020;--foot:#080808;--fg:#f5f5f5;--muted:#a6a6a6;--accent:#ededed;--accent2:#b9b9b9;--onAccent:#101010;--lineColor:#ffffff21;--hover:#ffffff0d;--activeColor:#ffffff19;--shadowColor:#000000a8;--dangerColor:#ff9da6;--focusBg:#000}
+html[data-theme=black] main{background:#000}
+html[data-theme=black] #hero{background:#080808}
+html[data-theme=black] #hero:before{background:linear-gradient(92deg,#000 4%,#090909e8 32%,#14141450 65%,transparent 85%)}
+html[data-theme=black] #ribbon{filter:grayscale(1) brightness(.62) contrast(1.2)!important}
+html[data-theme=black] #hero small,html[data-theme=black] #hero p{color:#d4d4d4}
+html[data-theme=black] #hero .primary{background:var(--accent);color:var(--onAccent)}
+html[data-theme=black] #quick button .tile{background:linear-gradient(145deg,#383838,#151515);border:1px solid #ffffff26;color:#f5f5f5}
+html[data-theme=black] #quick button:nth-child(2) .tile{background:linear-gradient(145deg,#5b5b5b,#252525)}
+html[data-theme=black] #quick button:nth-child(3) .tile{background:linear-gradient(145deg,#373737,#0c0c0c)}
+html[data-theme=black] #wrapHero{background:radial-gradient(ellipse at 80% 130%,#626262,transparent 58%),linear-gradient(120deg,#111,#3a3a3a 67%,#757575)}
+html[data-theme=black] #wrapHero svg{filter:grayscale(1)}
+html[data-theme=black] #wrapHero small,html[data-theme=black] #wrapHero h3 span{color:#e4e4e4}
+html[data-theme=black] #sky{filter:blur(65px) grayscale(1) brightness(.55);opacity:.4}
+html[data-theme=black] #stage:before{background:linear-gradient(transparent,#000d)}

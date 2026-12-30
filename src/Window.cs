@@ -11,19 +11,19 @@ class Window:Form{
  [DllImport("user32.dll")]static extern bool SetProcessDpiAwarenessContext(IntPtr v);
  [DllImport("dwmapi.dll")]static extern int DwmSetWindowAttribute(IntPtr h,int a,ref int v,int len);
  [DllImport("shell32.dll")]static extern int SetCurrentProcessExplicitAppUserModelID([MarshalAs(UnmanagedType.LPWStr)]string id);
- public static bool test;
+ public static bool test,testBlack;
  static string root,page;
  static int exit=0;
  Engine engine=new Engine();
  Timer pulse=new Timer(){Interval=33};
  string caption="Local music", currentTheme="dark";
- Color tone(Color dark,Color purple,Color light){return currentTheme=="arctic"?light:currentTheme=="purple"?purple:dark;}
- Color fore { get {return tone(Color.FromArgb(230,226,240),Color.FromArgb(247,220,252),Color.FromArgb(24,42,66));} }
- Color muted {get{return tone(Color.FromArgb(168,155,192),Color.FromArgb(205,167,220),Color.FromArgb(75,101,135));}}
- Color accent {get{return tone(Color.FromArgb(194,157,255),Color.FromArgb(241,171,243),Color.FromArgb(25,101,173));}}
+ Color tone(Color dark,Color purple,Color light,Color black){return currentTheme=="black"?black:currentTheme=="arctic"?light:currentTheme=="purple"?purple:dark;}
+ Color fore { get {return tone(Color.FromArgb(230,226,240),Color.FromArgb(247,220,252),Color.FromArgb(24,42,66),Color.FromArgb(245,245,245));} }
+ Color muted {get{return tone(Color.FromArgb(168,155,192),Color.FromArgb(205,167,220),Color.FromArgb(75,101,135),Color.FromArgb(166,166,166));}}
+ Color accent {get{return tone(Color.FromArgb(194,157,255),Color.FromArgb(241,171,243),Color.FromArgb(25,101,173),Color.FromArgb(237,237,237));}}
  void ApplyTheme(string name){
-  if(name!="dark"&&name!="purple"&&name!="arctic")return;
-  DismissTip();currentTheme=name;BackColor=tone(Color.FromArgb(14,13,19),Color.FromArgb(19,11,33),Color.FromArgb(247,250,255));Invalidate();
+  if(name!="dark"&&name!="purple"&&name!="arctic"&&name!="black")return;
+  DismissTip();currentTheme=name;BackColor=tone(Color.FromArgb(14,13,19),Color.FromArgb(19,11,33),Color.FromArgb(247,250,255),Color.Black);Invalidate();
  }
  int hot=-1,frames,top,edge,slot,elapsed;bool failed,playing;
  float scale,phase;
@@ -32,7 +32,7 @@ class Window:Form{
  Font brandFont,captionFont;
  string[] actions={"Keep on top","Minimize","Maximize","Close","VexPlayer menu"};
  VexBubble bubble; Timer tipTimer=new Timer(){Interval=430};
- Color surface {get{return tone(Color.FromArgb(42,38,53),Color.FromArgb(55,34,75),Color.FromArgb(229,239,250));}}
+ Color surface {get{return tone(Color.FromArgb(42,38,53),Color.FromArgb(55,34,75),Color.FromArgb(229,239,250),Color.FromArgb(32,32,32));}}
  void DismissTip(){tipTimer.Stop();if(bubble!=null){bubble.Close();bubble.Dispose();bubble=null;}}
  void ShowTip(){tipTimer.Stop();if(hot<0||Form.ActiveForm!=this||WindowState==FormWindowState.Minimized)return;string label=hot==2&&WindowState==FormWindowState.Maximized?"Restore":hot==0&&TopMost?"Unpin window":actions[hot];bubble=new VexBubble(label,fore,surface,accent,scale);Rectangle r=ButtonBox(hot);Point p=PointToScreen(new Point(r.Left+r.Width/2,r.Bottom+S(6)));Rectangle screen=Screen.FromControl(this).WorkingArea;bubble.Location=new Point(Math.Max(screen.Left+4,Math.Min(screen.Right-bubble.Width-4,p.X-bubble.Width/2)),p.Y);bubble.Show(this);}
  Rectangle Bar{get{return new Rectangle(0,0,Width,top);}}
@@ -52,9 +52,9 @@ class Window:Form{
  }
  void ShowAbout(){
   using(var f=new Form()){f.FormBorderStyle=FormBorderStyle.None;f.StartPosition=FormStartPosition.CenterParent;f.ShowInTaskbar=false;f.BackColor=surface;f.ForeColor=fore;f.AutoScaleMode=AutoScaleMode.None;f.ClientSize=new Size(S(370),S(320));
-   var head=new Label(){Text="VexPlayer 2.5",Font=new Font("Segoe UI",20f*scale,FontStyle.Bold,GraphicsUnit.Pixel),ForeColor=accent,Location=new Point(S(24),S(23)),AutoSize=true};
+   var head=new Label(){Text="VexPlayer 2.6",Font=new Font("Segoe UI",20f*scale,FontStyle.Bold,GraphicsUnit.Pixel),ForeColor=accent,Location=new Point(S(24),S(23)),AutoSize=true};
    var detail=new Label(){Text="Windows x64  /  Keyboard shortcuts\n\nSpace      Play or pause\nF              Now playing\nCtrl + K    Search\nCtrl + O    Add music\nCtrl + E    Equalizer\nEsc           Back",Font=new Font("Segoe UI",14f*scale,FontStyle.Regular,GraphicsUnit.Pixel),Location=new Point(S(24),S(65)),Size=new Size(S(324),S(194)),ForeColor=fore};
-   var done=new Button(){Text="Done",FlatStyle=FlatStyle.Flat,BackColor=accent,ForeColor=tone(Color.FromArgb(33,21,51),Color.FromArgb(48,17,58),Color.White),Size=new Size(S(104),S(39)),Location=new Point(S(242),S(260)),DialogResult=DialogResult.OK,Font=new Font("Segoe UI",13f*scale,FontStyle.Bold,GraphicsUnit.Pixel)};
+   var done=new Button(){Text="Done",FlatStyle=FlatStyle.Flat,BackColor=accent,ForeColor=tone(Color.FromArgb(33,21,51),Color.FromArgb(48,17,58),Color.White,Color.FromArgb(16,16,16)),Size=new Size(S(104),S(39)),Location=new Point(S(242),S(260)),DialogResult=DialogResult.OK,Font=new Font("Segoe UI",13f*scale,FontStyle.Bold,GraphicsUnit.Pixel)};
    done.FlatAppearance.BorderSize=0;f.Controls.Add(head);f.Controls.Add(detail);f.Controls.Add(done);f.AcceptButton=done;f.CancelButton=done;f.ShowDialog(this);
   }
  }
@@ -96,8 +96,8 @@ class Window:Form{
  protected override void OnPaint(PaintEventArgs e){
   if(top<=0)return;
   Graphics g=e.Graphics;g.SmoothingMode=SmoothingMode.AntiAlias;g.InterpolationMode=InterpolationMode.HighQualityBicubic;
-  using(var bg=new LinearGradientBrush(Bar,tone(Color.FromArgb(22,20,30),Color.FromArgb(39,23,55),Color.FromArgb(233,239,247)),tone(Color.FromArgb(15,14,20),Color.FromArgb(26,16,42),Color.FromArgb(247,250,255)),0f))g.FillRectangle(bg,Bar);
-  using(var p=new Pen(tone(Color.FromArgb(40,38,53),Color.FromArgb(66,39,86),Color.FromArgb(203,216,232))))g.DrawLine(p,0,top-1,Width,top-1);
+  using(var bg=new LinearGradientBrush(Bar,tone(Color.FromArgb(22,20,30),Color.FromArgb(39,23,55),Color.FromArgb(233,239,247),Color.FromArgb(11,11,11)),tone(Color.FromArgb(15,14,20),Color.FromArgb(26,16,42),Color.FromArgb(247,250,255),Color.Black),0f))g.FillRectangle(bg,Bar);
+  using(var p=new Pen(tone(Color.FromArgb(40,38,53),Color.FromArgb(66,39,86),Color.FromArgb(203,216,232),Color.FromArgb(36,36,36))))g.DrawLine(p,0,top-1,Width,top-1);
   g.DrawImage(brand,new Rectangle(S(16),S(9),S(25),S(25)));
   var flags=TextFormatFlags.NoPadding|TextFormatFlags.NoPrefix|TextFormatFlags.VerticalCenter|TextFormatFlags.SingleLine|TextFormatFlags.EndEllipsis;
   TextRenderer.DrawText(g,"VexPlayer",brandFont,new Rectangle(S(49),0,S(83),top),fore,flags);
@@ -129,9 +129,9 @@ class Window:Form{
   if(++frames%6==0){
    string s=engine.Title();
    if(s.StartsWith("VP2|")){
-    bool state=s.StartsWith("VP2|1|");string name=s.Substring(6);int split=name.IndexOf('|');if(split>=0){string theme=name.Substring(0,split);if(theme=="dark"||theme=="purple"||theme=="arctic"){name=name.Substring(split+1);if(theme!=currentTheme){ApplyTheme(theme);paint=true;}}}
+    bool state=s.StartsWith("VP2|1|");string name=s.Substring(6);int split=name.IndexOf('|');if(split>=0){string theme=name.Substring(0,split);if(theme=="dark"||theme=="purple"||theme=="arctic"||theme=="black"){name=name.Substring(split+1);if(theme!=currentTheme){ApplyTheme(theme);paint=true;}}}
     if(playing!=state||caption!=name){playing=state;caption=name;Text=name+" - VexPlayer";paint=true;}
-    if(test){File.WriteAllText(Path.Combine(root,"passed.log"),"Native WebView loaded: "+caption+"; theme: "+currentTheme);Close();return;}
+    if(test){if(testBlack&&(currentTheme!="black"||BackColor!=Color.Black)){Fail("Pure Black native palette failed");return;}File.WriteAllText(Path.Combine(root,"passed.log"),"Native WebView loaded: "+caption+"; theme: "+currentTheme+"; background: "+BackColor.ToArgb().ToString("X8"));Close();return;}
    }
    elapsed+=200;if(test&&elapsed>14000){Fail("Page test timeout");return;}
   }
@@ -168,18 +168,18 @@ class Window:Form{
   if(test){ShowInTaskbar=false;Opacity=0;}
   Shown+=delegate{
    int v=2;try{DwmSetWindowAttribute(Handle,33,ref v,4);}catch{}
-   engine.hwnd=Handle;engine.Ready=delegate{Fit();engine.Navigate(new Uri(page).AbsoluteUri);};engine.Error=Fail;
+   engine.hwnd=Handle;engine.Ready=delegate{Fit();engine.Navigate(new Uri(page).AbsoluteUri+(testBlack?"#self-test-black":""));};engine.Error=Fail;
    pulse.Tick+=Tick;pulse.Start();
    try{engine.Start(Path.Combine(root,"WebData"));}catch(Exception e){Fail(e.Message);}
   };
   FormClosed+=delegate{DismissTip();tipTimer.Dispose();pulse.Stop();engine.Dispose();};
  }
  [STAThread]static int Main(string[] args){
-  test=args.Length==1&&args[0]=="--self-test";
+  testBlack=args.Length==1&&args[0]=="--self-test-black";test=testBlack||(args.Length==1&&args[0]=="--self-test");
   try{
    try{SetProcessDpiAwarenessContext((IntPtr)(-4));SetCurrentProcessExplicitAppUserModelID("VexPlayer.Desktop");}catch{}
    Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
-   root=test?Path.GetFullPath("VexPlayer-Test"):Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"VexPlayer","Desktop");
+   root=test?Path.GetFullPath(testBlack?"VexPlayer-Test-Black":"VexPlayer-Test"):Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"VexPlayer","Desktop");
    Directory.CreateDirectory(root);
    page=Path.Combine(root,"player.html");
    using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("player.html"))

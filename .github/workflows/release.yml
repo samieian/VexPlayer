@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version of the committed Windows executable, e.g. 2.5'
+        description: 'Version of the committed Windows executable, e.g. 2.6'
         required: true
-        default: '2.5'
+        default: '2.6'
 
 permissions:
   contents: write
@@ -23,7 +23,7 @@ jobs:
       - name: Publish release asset
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ inputs.version || '2.5' }}
+          VERSION: ${{ inputs.version || '2.6' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -35,7 +35,9 @@ jobs:
             echo "Release $TAG already exists; no existing files changed."
             exit 0
           fi
-          if [[ "$VERSION" == "2.5" ]]; then
+          if [[ "$VERSION" == "2.6" ]]; then
+            NOTES="Pure Black theme: true black surfaces, graphite panels, silver controls, persistent selection, and matching native title bar and menus. Four selectable themes. Windows x64 executable."
+          elif [[ "$VERSION" == "2.5" ]]; then
             NOTES="Custom animated tooltips, themed dropdown menus, improved focus states, custom window menu, and three persistent themes. Windows x64 executable."
           else
             NOTES="VexPlayer $VERSION for Windows x64."
