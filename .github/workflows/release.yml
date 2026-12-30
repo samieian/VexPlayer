@@ -1,0 +1,44 @@
+name: Publish Windows release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version of the committed Windows executable, e.g. 2.5'
+        required: true
+        default: '2.5'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version || '2.5' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          TAG="v$VERSION"
+          FILE="VexPlayer-$VERSION.exe"
+          [[ -f "$FILE" ]]
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; no existing files changed."
+            exit 0
+          fi
+          if [[ "$VERSION" == "2.5" ]]; then
+            NOTES="Custom animated tooltips, themed dropdown menus, improved focus states, custom window menu, and three persistent themes. Windows x64 executable."
+          else
+            NOTES="VexPlayer $VERSION for Windows x64."
+          fi
+          sha256sum "$FILE" > "$FILE.sha256"
+          gh release create "$TAG" "$FILE" "$FILE.sha256" --target "$GITHUB_SHA" --title "VexPlayer $VERSION" --notes "$NOTES"
